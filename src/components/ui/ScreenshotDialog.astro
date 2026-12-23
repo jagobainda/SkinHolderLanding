@@ -44,6 +44,7 @@ const id = `preview-${version.id}`;
         </div>
         <div
             class="viewer rounded-chip overflow-auto overscroll-contain"
+            style={{ "--ratio": version.screenshot.src.width / version.screenshot.src.height }}
             tabindex="0"
             role="region"
             aria-labelledby={`${id}-title`}
@@ -78,8 +79,7 @@ const id = `preview-${version.id}`;
     }
 
     .viewer :global(img) {
-        width: auto;
-        max-height: calc(100dvh - 8rem);
+        max-width: min(100%, (100dvh - 8rem) * var(--ratio));
         margin: auto;
     }
 
@@ -90,8 +90,7 @@ const id = `preview-${version.id}`;
 
     @media (width < 64rem) {
         .viewer :global(img) {
-            max-width: none;
-            max-height: max(32rem, 100dvh - 9rem);
+            max-width: calc(max(32rem, 100dvh - 9rem) * var(--ratio));
         }
     }
 
