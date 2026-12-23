@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
@@ -20,4 +20,22 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
+    fonts: [
+        {
+            provider: fontProviders.local(),
+            name: "Manrope",
+            cssVariable: "--font-manrope",
+            fallbacks: ["ui-rounded", "system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+            options: {
+                variants: [
+                    {
+                        weight: "200 800",
+                        style: "normal",
+                        display: "swap",
+                        src: ["@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"],
+                    },
+                ],
+            },
+        },
+    ],
 });
