@@ -5,8 +5,10 @@ import { getEntry } from "astro:content";
 
 const page = await getEntry("pages", "index");
 if (!page) throw new Error("Missing pages/index entry — create src/content/pages/index.json");
+const home = await getEntry("landing", "home");
+if (!home) throw new Error("Missing landing/home entry — create src/content/landing/home.json");
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} noindex={page.data.noindex}>
-    <IndexPage heading={page.data.heading} />
+    <IndexPage heading={page.data.heading} content={home.data} />
 </BaseLayout>

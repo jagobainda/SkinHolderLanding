@@ -1,11 +1,165 @@
 ---
+import type { CollectionEntry } from "astro:content";
+import Showcase from "../sections/Showcase.astro";
+import BrandMark from "../ui/BrandMark.astro";
+import ExternalLink from "../ui/ExternalLink.astro";
+
 interface Props {
     heading: string;
+    content: CollectionEntry<"landing">["data"];
 }
 
-const { heading } = Astro.props;
+const { heading, content } = Astro.props;
 ---
 
-<main>
-    <h1>{heading}</h1>
-</main>
+<div class="page mx-auto flex min-h-dvh flex-col px-(--page-margin)">
+    <a class="skip-link" href="#main">
+        {content.skipLabel}
+    </a>
+    <header class="flex flex-wrap items-center justify-between gap-x-2">
+        <div class="flex items-center gap-2 text-sm font-semibold sm:text-lead 2xl:text-xl">
+            <BrandMark />
+            {content.name}
+        </div>
+        <nav class="flex gap-3 text-meta sm:gap-page sm:text-body 2xl:text-lead" aria-label={content.linksLabel}>
+            {content.links.map(link => (
+                <ExternalLink {...link} newTabLabel={content.newTabLabel} />
+            ))}
+        </nav>
+    </header>
+
+    <main id="main" class="grid flex-1 items-center">
+        <div class="intro">
+            <h1 class="font-semibold text-balance tracking-[-0.03em]">
+                <span class="hidden lg:inline">{heading}</span>
+                <span class="lg:hidden">{content.shortHeading}</span>
+            </h1>
+            <p class="subtitle text-balance text-muted">
+                <span class="hidden sm:inline">{content.subtitle}</span>
+                <span class="sm:hidden">{content.shortSubtitle}</span>
+            </p>
+            <ul class="markets flex flex-wrap items-center gap-6 font-semibold">
+                {content.markets.map(market => (
+                    <li class="flex items-center gap-2">
+                        <span
+                            class:list={["size-2.5 rounded-full", `swatch-${market.toLowerCase()}`]}
+                            aria-hidden="true"
+                        />
+                        {market}
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <Showcase content={content} />
+        <p class="account text-muted whitespace-pre-line md:whitespace-normal lg:whitespace-pre-line">
+            {content.account}
+        </p>
+    </main>
+</div>
+
+<style>
+    .page {
+        max-width: 144rem;
+        padding-block: clamp(0.625rem, 10dvh - 4rem, 3rem);
+    }
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: space-evenly;
+        gap: 1.25rem;
+        padding-top: 1rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 11vw, 3rem);
+        line-height: 1.06;
+    }
+
+    .subtitle {
+        margin-top: 0.875rem;
+        line-height: 1.45;
+    }
+
+    .markets {
+        margin-top: 0.75rem;
+    }
+
+    .account {
+        font-size: var(--text-meta);
+        text-align: center;
+    }
+
+    @media (width < 40rem) and (height < 50rem) {
+        main {
+            padding-top: 0.5rem;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2.125rem;
+        }
+
+        .subtitle,
+        .markets {
+            margin-top: 0.5rem;
+        }
+    }
+
+    @media (min-width: 40rem) {
+        .subtitle,
+        .markets {
+            font-size: clamp(var(--text-lead), 1.4vw, 1.75rem);
+        }
+
+        .account {
+            font-size: clamp(0.875rem, 1vw, 1.125rem);
+        }
+    }
+
+    @media (40rem <= width < 64rem) {
+        .page {
+            max-width: 46rem;
+        }
+
+        .intro {
+            text-align: center;
+        }
+
+        .markets {
+            justify-content: center;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        main {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            align-content: center;
+            gap: clamp(2rem, 4vw, 6rem);
+            padding-block: clamp(1.25rem, 3dvh, var(--spacing-page));
+        }
+
+        .intro {
+            align-self: end;
+        }
+
+        h1 {
+            font-size: min(5vw, 7.25rem);
+        }
+
+        .subtitle {
+            margin-top: 1.5em;
+            max-width: 36ch;
+        }
+
+        .markets {
+            margin-top: 1.25em;
+            gap: 2em;
+        }
+
+        .account {
+            align-self: start;
+            max-width: 45ch;
+            text-align: left;
+        }
+    }
+</style>

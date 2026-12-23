@@ -1,0 +1,28 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    label: string;
+    href: string;
+    newTabLabel: string;
+    primary?: boolean;
+}
+
+const { label, href, newTabLabel, primary } = Astro.props;
+---
+
+<a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    class:list={[
+        "inline-flex min-h-11 items-center justify-center whitespace-nowrap font-semibold",
+        primary
+            ? "neu-press rounded-control text-accent shrink-0 gap-3 px-4 py-3 sm:w-[12em] sm:py-4"
+            : "gap-1 underline decoration-muted underline-offset-4 hover:decoration-ink sm:gap-2",
+    ]}
+>
+    {label}
+    <span class="sr-only">{newTabLabel}</span>
+    <Icon name="arrow-up-right" class="size-[1em]" aria-hidden="true" />
+</a>

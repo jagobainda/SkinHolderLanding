@@ -1,0 +1,64 @@
+{
+    "name": "SkinHolder",
+    "skipLabel": "Skip to content",
+    "linksLabel": "Project links",
+    "newTabLabel": "(opens in a new tab)",
+    "links": [
+        { "label": "GitHub", "href": "https://github.com/jagobainda?tab=repositories&q=SkinHolder" },
+        { "label": "Made by jagobainda", "href": "https://jagoba.dev" }
+    ],
+    "shortHeading": "Counter-Strike skin prices",
+    "subtitle": "Manage your collection and track how its value changes across three markets.",
+    "shortSubtitle": "Manage your skins and track their value on",
+    "markets": ["Steam", "CSFloat", "Buff"],
+    "account": "You need one account for all four versions.\nRegistration is private for now.",
+    "selectorLabel": "Choose a version",
+    "enlargeLabel": "Enlarge screenshot",
+    "closeLabel": "Close",
+    "versions": [
+        {
+            "id": "web",
+            "label": "Web",
+            "platform": "Web browser",
+            "description": "Compare your collection’s current value with what you paid. See the biggest price changes.",
+            "link": { "label": "Open web app", "href": "https://skinholder.jagoba.dev" },
+            "screenshot": {
+                "src": "../../assets/web.png",
+                "alt": "SkinHolder dashboard in Spanish showing collection value, profit and a price chart for all three markets."
+            }
+        },
+        {
+            "id": "windows",
+            "label": "Windows",
+            "platform": "Windows x64",
+            "description": "Record prices for all your skins, browse your history and export it to JSON.",
+            "link": { "label": "View on GitHub", "href": "https://github.com/jagobainda/SkinHolderDesktop" },
+            "screenshot": {
+                "src": "../../assets/windows.png",
+                "alt": "Windows app in Spanish showing totals for Steam, CSFloat and Buff with controls for price history and JSON export."
+            }
+        },
+        {
+            "id": "android",
+            "label": "Android",
+            "platform": "Android 9+",
+            "description": "Check weekly, monthly and yearly changes. Manage your skins and price records.",
+            "link": { "label": "View on GitHub", "href": "https://github.com/jagobainda/SkinHolderApp" },
+            "screenshot": {
+                "src": "../../assets/android.png",
+                "alt": "Three Android screens in Spanish showing the market summary, price records by date and a list of skins."
+            }
+        },
+        {
+            "id": "cli",
+            "label": "CLI",
+            "platform": "Linux x86_64 and Windows x64",
+            "description": "Record prices from the terminal or run the service at any of eight fixed times.",
+            "link": { "label": "View on GitHub", "href": "https://github.com/jagobainda/SkinHolderCLI" },
+            "screenshot": {
+                "src": "../../assets/cli.png",
+                "alt": "Terminal in Spanish showing the last price record, selected times and background service status."
+            }
+        }
+    ]
+}
