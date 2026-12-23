@@ -11,7 +11,7 @@ editing a file. Simplify unclear code. Record non-obvious decisions in short Eng
 ## Current state
 
 The home page switches versions with native radios and CSS. JavaScript adds an interruptible indicator
-and native screenshot dialogs. See [remaining work](TODO.md) for the 404 page, branding and browser tests.
+and native screenshot dialogs. The 404 page links back home. See [remaining work](TODO.md) for browser tests and documentation.
 
 ## Architecture
 
