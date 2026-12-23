@@ -85,7 +85,6 @@ Conventions to mirror:
 - Use `src/lib/motion/spring.ts` from client modules only. Retarget the same spring to preserve velocity.
 - Keep press feedback and fades in CSS. Respect reduced motion on load and during transitions
   with media queries and `src/lib/motion/reduced-motion.ts`.
-- Release listeners and dispose springs when the page leaves without entering the back-forward cache.
 
 ## Content
 

@@ -38,14 +38,10 @@ export class Spring {
     };
 
     finish(target = this.target): void {
-        this.dispose();
+        cancelAnimationFrame(this.frame);
+        this.frame = 0;
         this.value = this.target = target;
         this.velocity = 0;
         this.onUpdate(this.value);
-    }
-
-    dispose(): void {
-        cancelAnimationFrame(this.frame);
-        this.frame = 0;
     }
 }

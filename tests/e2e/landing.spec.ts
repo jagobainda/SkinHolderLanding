@@ -207,6 +207,33 @@ test("keyboard switches versions and returns focus after Escape", async ({ page 
     }
 });
 
+test("back navigation restores the selected version, panel and indicator", async ({ page }) => {
+    await page.goto("/");
+    const android = page.getByRole("radio", { name: "Android" });
+    await android.click();
+    await page.goto(missing);
+    await page.evaluate(() => document.fonts.ready);
+    await page.goBack();
+    await checkPanel(page, versions[2]);
+    await expect.poll(() => page.locator(".segmented-indicator").boundingBox()).toEqual(await android.boundingBox());
+});
+
+test("dragging between the dialog and backdrop keeps the screenshot open", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /Enlarge screenshot/ }).click();
+    const dialog = page.getByRole("dialog");
+    const title = dialog.getByRole("heading");
+    await title.hover();
+    await page.mouse.down();
+    await page.mouse.move(4, 4);
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+    await page.mouse.down();
+    await title.hover();
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+});
+
 test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
     test("mouse selects every version and hides inactive zoom controls", async ({ page }) => {

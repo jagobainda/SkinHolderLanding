@@ -23,14 +23,6 @@ indicator.hidden = false;
 group.dataset.springReady = "true";
 group.addEventListener("change", select);
 window.addEventListener("pageshow", sync);
-const unsubscribe = subscribeReducedMotion(reduced => {
+subscribeReducedMotion(reduced => {
     if (reduced) sync();
-});
-
-window.addEventListener("pagehide", event => {
-    if (event.persisted) return;
-    group.removeEventListener("change", select);
-    window.removeEventListener("pageshow", sync);
-    unsubscribe();
-    spring.dispose();
 });
