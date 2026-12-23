@@ -1,0 +1,39 @@
+# SkinHolderLanding
+
+Read the [project skill](.claude/skills/astro-implement/SKILL.md) before changing this project.
+
+## No comments
+
+Write no comments in source, templates, styles, tests, scripts or configuration. Remove existing comments when
+editing a file. Simplify unclear code. Record non-obvious decisions in short English ADRs under
+`.agents/decisions/` and link them below.
+
+## Current state
+
+The Astro scaffold has provisional English home and 404 pages. See [remaining work](TODO.md) for the landing,
+interaction, branding and browser tests.
+
+## Architecture
+
+- Prerender both routes with Astro 7 and the standalone Node adapter. Use strict TypeScript and English throughout.
+- Keep `src/pages/` routes thin. Read each page with `getEntry("pages", id)`, render through `BaseLayout` and
+  put page composition in `src/components/pages/`.
+- Store copy in Content Collections. Validate JSON under `src/content/` with `glob` and Zod from `astro/zod`
+  in `src/content.config.ts`. Keep the site URL in `src/lib/seo.ts`.
+- Keep Tailwind 4 and SkinHolderWeb's dark tokens in `src/styles/global.css`. Self-host Manrope with
+  `fontProviders.local()`. Serve screenshots from `src/assets/` through `astro:assets`.
+- Import one client module per domain from `src/scripts/` in the relevant component's `<script>`. No `main.ts`.
+
+## Commands and Git
+
+Use Node 24 and `npm ci`. Run `npm run dev` locally and `npm run format` to apply Prettier.
+Before pushing, run `npm run format:check`, `npm run typecheck`, `npm run build`,
+`npm audit --audit-level=high` and any existing tests. Use `npm run preview` to inspect the build.
+
+Write Conventional Commits in English directly on `main`. Push to `origin/main` and check CI.
+Never rewrite history or force-push. Make corrections in new commits.
+
+## Decisions
+
+- [0001 · TypeScript compatibility with Astro Check](.agents/decisions/0001-typescript-for-astro-check.md)
+- [0002 · Resolve the domutils audit finding](.agents/decisions/0002-domutils-override.md)
