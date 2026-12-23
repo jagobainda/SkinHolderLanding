@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+svg[data-icon] {
+    display: inline-block;
+    vertical-align: -0.125em;
+}
