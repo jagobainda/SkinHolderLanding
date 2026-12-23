@@ -107,26 +107,30 @@ const { heading, content } = Astro.props;
         }
     }
 
-    @media (width < 40rem) and (height < 50rem) {
+    @media (width < 40rem) {
         main {
-            padding-top: 0.5rem;
-            gap: 1rem;
+            --space: clamp(0.5rem, 8dvh - 3.2rem, 1rem);
+            padding-top: var(--space);
+            gap: calc(0.75rem + var(--space) / 2);
         }
 
         h1 {
-            font-size: 2.125rem;
+            font-size: clamp(2.125rem, min(11vw, 9dvh - 2rem), 3rem);
         }
 
-        .subtitle,
+        .subtitle {
+            margin-top: min(0.875rem, var(--space));
+        }
+
         .markets {
-            margin-top: 0.5rem;
+            margin-top: min(0.75rem, var(--space));
         }
     }
 
     @media (min-width: 40rem) {
         .subtitle,
         .markets {
-            font-size: clamp(var(--text-lead), 1.4vw, 1.75rem);
+            font-size: clamp(var(--text-lead), min(1.4vw, 2.5dvh), 1.75rem);
         }
 
         .account {
@@ -152,7 +156,7 @@ const { heading, content } = Astro.props;
         main {
             grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
             align-content: center;
-            gap: clamp(2rem, 4vw, 6rem);
+            gap: clamp(2rem, min(4vw, 7.2dvh), 6rem);
             padding-block: clamp(1.25rem, 3dvh, var(--spacing-page));
         }
 
@@ -161,7 +165,7 @@ const { heading, content } = Astro.props;
         }
 
         h1 {
-            font-size: min(5vw, 7.25rem);
+            font-size: min(5vw, max(3.2rem, 9dvh), 7.25rem);
         }
 
         .subtitle {
@@ -176,7 +180,7 @@ const { heading, content } = Astro.props;
 
         .features {
             margin-top: 1.75em;
-            font-size: clamp(var(--text-body), 1.15vw, 1.375rem);
+            font-size: clamp(var(--text-body), min(1.15vw, 2.1dvh), 1.375rem);
         }
 
         .account {
