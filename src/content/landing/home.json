@@ -8,12 +8,18 @@
         { "label": "Made by jagobainda", "href": "https://jagoba.dev" }
     ],
     "shortHeading": "Counter-Strike skin prices",
-    "subtitle": "Manage your collection and track how its value changes across three markets.",
+    "subtitle": "Manage your skin collection in one place.",
     "shortSubtitle": "Manage your skins and track their value on",
     "markets": ["Steam", "CSFloat", "Buff"],
-    "account": "You need one account for all four versions.\nRegistration is private for now.",
+    "features": [
+        "Compare prices for all your skins across three markets.",
+        "Save each result to track your collection’s value over time."
+    ],
+    "account": "An account is required and works across all four versions.\nRegistration is private for now.",
     "selectorLabel": "Choose a version",
     "enlargeLabel": "Enlarge screenshot",
+    "screenshotLabel": "screenshot",
+    "panLabel": "Scroll to explore the screenshot",
     "closeLabel": "Close",
     "versions": [
         {
@@ -53,7 +59,7 @@
             "id": "cli",
             "label": "CLI",
             "platform": "Linux x86_64 and Windows x64",
-            "description": "Record prices from the terminal or run the service at any of eight fixed times.",
+            "description": "Choose from eight fixed times in the terminal. The service records prices automatically at the times you select.",
             "link": { "label": "View on GitHub", "href": "https://github.com/jagobainda/SkinHolderCLI" },
             "screenshot": {
                 "src": "../../assets/cli.png",

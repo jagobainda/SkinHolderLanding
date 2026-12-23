@@ -35,8 +35,8 @@ const { heading, content } = Astro.props;
                 <span class="lg:hidden">{content.shortHeading}</span>
             </h1>
             <p class="subtitle text-balance text-muted">
-                <span class="hidden sm:inline">{content.subtitle}</span>
-                <span class="sm:hidden">{content.shortSubtitle}</span>
+                <span class="hidden lg:inline">{content.subtitle}</span>
+                <span class="lg:hidden">{content.shortSubtitle}</span>
             </p>
             <ul class="markets flex flex-wrap items-center gap-6 font-semibold">
                 {content.markets.map(market => (
@@ -47,6 +47,11 @@ const { heading, content } = Astro.props;
                         />
                         {market}
                     </li>
+                ))}
+            </ul>
+            <ul class="features hidden list-disc gap-2 pl-5 text-pretty marker:text-muted lg:grid">
+                {content.features.map(feature => (
+                    <li>{feature}</li>
                 ))}
             </ul>
         </div>
@@ -87,6 +92,19 @@ const { heading, content } = Astro.props;
     .account {
         font-size: var(--text-meta);
         text-align: center;
+        text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        main {
+            transition: opacity var(--motion-base) var(--motion-ease);
+        }
+
+        @starting-style {
+            main {
+                opacity: 0.88;
+            }
+        }
     }
 
     @media (width < 40rem) and (height < 50rem) {
@@ -156,9 +174,13 @@ const { heading, content } = Astro.props;
             gap: 2em;
         }
 
+        .features {
+            margin-top: 1.75em;
+            font-size: clamp(var(--text-body), 1.15vw, 1.375rem);
+        }
+
         .account {
             align-self: start;
-            max-width: 45ch;
             text-align: left;
         }
     }

@@ -35,9 +35,12 @@ const landing = defineCollection({
             subtitle: z.string(),
             shortSubtitle: z.string(),
             markets: z.tuple([z.literal("Steam"), z.literal("CSFloat"), z.literal("Buff")]),
+            features: z.array(z.string()).min(2).max(3),
             account: z.string(),
             selectorLabel: z.string(),
             enlargeLabel: z.string(),
+            screenshotLabel: z.string(),
+            panLabel: z.string(),
             closeLabel: z.string(),
             versions: z.tuple([
                 version.extend({ id: z.literal("web") }),
