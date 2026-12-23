@@ -3,9 +3,11 @@ import { expect, test } from "@playwright/test";
 const sizes = [
     [2560, 1440],
     [1920, 1080],
+    [1920, 880],
     [1680, 760],
     [1600, 757],
     [1536, 730],
+    [1536, 703],
     [1440, 900],
     [1366, 768],
     [1366, 657],
@@ -94,6 +96,15 @@ for (const [width, height] of [...sizes, [320, 568]]) {
         await page.goto("/");
         await page.evaluate(() => document.fonts.ready);
         await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Counter-Strike skin prices/);
+        const titleLines = await page.locator("h1 span:visible").evaluate(span => {
+            const title = "Counter-Strike";
+            const start = span.textContent.indexOf(title);
+            const range = document.createRange();
+            range.setStart(span.firstChild!, start);
+            range.setEnd(span.firstChild!, start + title.length);
+            return range.getClientRects().length;
+        });
+        expect(titleLines, "Counter-Strike must fit on one line").toBe(1);
         await expect(page.getByText(/Registration is private/)).toBeVisible();
         let initial;
         for (const name of ["Web", "Windows", "Android", "CLI"]) {
