@@ -45,3 +45,4 @@ Never rewrite history or force-push. Make corrections in new commits.
 - [0002 · Resolve the domutils audit finding](.agents/decisions/0002-domutils-override.md)
 - [0003 · Preserve velocity when switching versions](.agents/decisions/0003-motion-engine.md)
 - [0004 · Reserve space for enlarged screenshots](.agents/decisions/0004-dialog-size.md)
+- [0005 · Resolve the css-what audit findings](.agents/decisions/0005-css-what-override.md)
