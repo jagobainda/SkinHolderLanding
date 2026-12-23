@@ -1,3 +1,4 @@
 # Remaining work
 
-- [ ] Run Playwright and axe against the build, add browser tests to CI and document the site with desktop and mobile screenshots.
+- [ ] Review the English copy.
+- [ ] Deploy the landing page to [sh.jagoba.dev](https://sh.jagoba.dev).

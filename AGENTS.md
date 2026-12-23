@@ -11,7 +11,7 @@ editing a file. Simplify unclear code. Record non-obvious decisions in short Eng
 ## Current state
 
 The home page switches versions with native radios and CSS. JavaScript adds an interruptible indicator
-and native screenshot dialogs. The 404 page links back home. See [remaining work](TODO.md) for browser tests and documentation.
+and native screenshot dialogs. The 404 page links back home. Playwright and axe cover the production build.
 
 ## Architecture
 
@@ -29,7 +29,12 @@ and native screenshot dialogs. The 404 page links back home. See [remaining work
 
 Use Node 24 and `npm ci`. Run `npm run dev` locally and `npm run format` to apply Prettier.
 Before pushing, run `npm run format:check`, `npm run typecheck`, `npm run build`,
-`npm audit --audit-level=high` and any existing tests. Use `npm run preview` to inspect the build.
+`npm run test:e2e` and `npm audit --audit-level=high`. Use `npm run preview` to inspect the build.
+
+Install Chromium once with `npx playwright install --only-shell chromium`. The tests start the standalone server
+on 127.0.0.1 using `E2E_PORT` (default 4387). Keep expected destinations and brand values independent of site data.
+Refresh the [README screenshots](docs/screenshots/) after visual changes using the Web panel at 1440×900 and
+390×844, both at 2× pixel density.
 
 Write Conventional Commits in English directly on `main`. Push to `origin/main` and check CI.
 Never rewrite history or force-push. Make corrections in new commits.
@@ -39,3 +44,4 @@ Never rewrite history or force-push. Make corrections in new commits.
 - [0001 · TypeScript compatibility with Astro Check](.agents/decisions/0001-typescript-for-astro-check.md)
 - [0002 · Resolve the domutils audit finding](.agents/decisions/0002-domutils-override.md)
 - [0003 · Preserve velocity when switching versions](.agents/decisions/0003-motion-engine.md)
+- [0004 · Reserve space for enlarged screenshots](.agents/decisions/0004-dialog-size.md)

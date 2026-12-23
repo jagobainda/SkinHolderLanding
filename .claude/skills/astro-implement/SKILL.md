@@ -28,12 +28,12 @@ Prerender the home and 404 pages with `output: "static"` and the standalone Node
 ```
 src/
 ├── components/
-│   ├── cards/
 │   ├── sections/
 │   ├── ui/
 │   └── pages/
 ├── content/
 ├── content.config.ts
+├── icons/
 ├── layouts/
 ├── lib/
 ├── pages/
@@ -114,4 +114,6 @@ Record non-obvious decisions in short English ADRs in `.agents/decisions/`.
 1. Code follows the structure and conventions above.
 2. `npm run format` — apply Prettier (CI runs `format:check`).
 3. `npm run typecheck` and `npm run build` — must pass (CI builds and runs `npm audit --audit-level=high`).
-4. Update `TODO.md` if you resolved or introduced a follow-up.
+4. Run `npm run test:e2e` against the fresh build. Playwright starts its own Node server on `E2E_PORT` (default 4387).
+   Install Chromium with `npx playwright install --only-shell chromium`. Keep browser and axe tests in `tests/e2e/`.
+5. Update the README screenshots for visual changes and `TODO.md` for remaining work.
