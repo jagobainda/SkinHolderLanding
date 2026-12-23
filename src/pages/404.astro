@@ -4,9 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getEntry } from "astro:content";
 
 const page = await getEntry("pages", "404");
-if (!page) throw new Error("Missing pages/404 entry — create src/content/pages/404.json");
+if (!page?.data.noindex) throw new Error("Missing or invalid pages/404 entry");
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description} noindex={page.data.noindex}>
-    <NotFoundPage heading={page.data.heading} description={page.data.description} />
+<BaseLayout page={page.data}>
+    <NotFoundPage heading={page.data.heading} description={page.data.description} homeLabel={page.data.homeLabel} />
 </BaseLayout>

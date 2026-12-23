@@ -1,5 +1,6 @@
 {
-    "title": "SkinHolder",
-    "description": "Manage your Counter-Strike skins and track their prices on Steam, CSFloat and Buff with SkinHolder.",
+    "title": "SkinHolder | Counter-Strike Skin Price Tracker",
+    "description": "Manage your Counter-Strike skins and track prices on Steam, CSFloat and Buff. Explore SkinHolder for the web, Windows, Android and the command line.",
+    "imageAlt": "SkinHolder’s web dashboard and Android screens showing Counter-Strike skin prices, price history and collection value.",
     "heading": "Track your Counter-Strike skin prices"
 }

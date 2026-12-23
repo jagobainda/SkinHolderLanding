@@ -1,13 +1,25 @@
 ---
+import BrandMark from "../ui/BrandMark.astro";
+
 interface Props {
     heading: string;
     description: string;
+    homeLabel: string;
 }
 
-const { heading, description } = Astro.props;
+const { heading, description, homeLabel } = Astro.props;
 ---
 
-<main>
-    <h1>{heading}</h1>
-    <p>{description}</p>
+<main class="flex min-h-dvh flex-col items-center justify-center gap-8 px-(--page-margin) py-page text-center">
+    <h1 class="neu-inset rounded-card px-8 py-4 text-8xl leading-tight font-bold tracking-tight sm:px-12 sm:text-9xl">
+        {heading}
+    </h1>
+    <p class="text-2xl font-semibold tracking-tight sm:text-3xl">{description}</p>
+    <a
+        class="neu-press rounded-control inline-flex items-center gap-3 px-5 py-3 font-semibold text-accent sm:text-lead"
+        href="/"
+    >
+        <BrandMark />
+        {homeLabel}
+    </a>
 </main>

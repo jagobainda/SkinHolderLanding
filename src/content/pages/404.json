@@ -1,6 +1,7 @@
 {
-    "title": "404 | SkinHolder",
-    "description": "Page not found.",
+    "title": "404 – Page not found | SkinHolder",
+    "description": "Page not found",
     "heading": "404",
+    "homeLabel": "Back to SkinHolder",
     "noindex": true
 }

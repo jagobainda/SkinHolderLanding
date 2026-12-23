@@ -9,6 +9,6 @@ const home = await getEntry("landing", "home");
 if (!home) throw new Error("Missing landing/home entry — create src/content/landing/home.json");
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description} noindex={page.data.noindex}>
+<BaseLayout page={page.data}>
     <IndexPage heading={page.data.heading} content={home.data} />
 </BaseLayout>

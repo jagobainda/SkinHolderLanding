@@ -2,14 +2,18 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+const page = z.object({
+    title: z.string(),
+    description: z.string(),
+    heading: z.string(),
+});
+
 const pages = defineCollection({
     loader: glob({ pattern: "**/*.json", base: "./src/content/pages" }),
-    schema: z.object({
-        title: z.string(),
-        description: z.string(),
-        heading: z.string(),
-        noindex: z.boolean().default(false),
-    }),
+    schema: z.union([
+        page.extend({ noindex: z.literal(false).default(false), imageAlt: z.string() }),
+        page.extend({ noindex: z.literal(true), homeLabel: z.string() }),
+    ]),
 });
 
 const link = z.object({ label: z.string(), href: z.url({ protocol: /^https$/ }) });
