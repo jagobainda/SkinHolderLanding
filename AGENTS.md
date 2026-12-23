@@ -10,8 +10,8 @@ editing a file. Simplify unclear code. Record non-obvious decisions in short Eng
 
 ## Current state
 
-The Astro scaffold has provisional English home and 404 pages. See [remaining work](TODO.md) for the landing,
-interaction, branding and browser tests.
+The home page uses native radios and CSS to switch versions without JavaScript. The 404 page is provisional.
+See [remaining work](TODO.md) for interaction, branding and browser tests.
 
 ## Architecture
 
