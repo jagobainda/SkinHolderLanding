@@ -181,6 +181,14 @@
     }
 }
 
+@media (forced-colors: active) {
+    .segmented-group input:checked + span {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+        border-radius: 9999px;
+    }
+}
+
 @media (prefers-contrast: more) {
     :root {
         --shadow-dark: #000000;
