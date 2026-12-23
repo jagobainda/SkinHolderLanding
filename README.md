@@ -1,7 +1,8 @@
 # SkinHolderLanding
 
-This repository contains the Astro project for [SkinHolder](https://sh.jagoba.dev). The home and 404 pages
-currently render provisional English copy from a Zod-validated content collection.
+This Astro site presents the Web, Windows, Android and CLI versions of [SkinHolder](https://sh.jagoba.dev).
+The version selector works without JavaScript. Client scripts add a [spring indicator](.agents/decisions/0003-motion-engine.md)
+and a screenshot viewer with keyboard and touch scrolling. Motion follows the system preference.
 
 ## Local development
 

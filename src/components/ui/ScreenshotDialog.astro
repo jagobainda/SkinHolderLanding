@@ -1,0 +1,122 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+
+type Landing = CollectionEntry<"landing">["data"];
+interface Props {
+    content: Landing;
+    version: Landing["versions"][number];
+}
+
+const { content, version } = Astro.props;
+const id = `preview-${version.id}`;
+---
+
+<button
+    type="button"
+    hidden
+    aria-haspopup="dialog"
+    aria-controls={id}
+    aria-label={`${content.enlargeLabel} · ${version.label}`}
+    class="enlarge rounded-row absolute inset-0 cursor-zoom-in"
+>
+    <span class="neu-press absolute right-2 bottom-2 grid size-9 place-items-center rounded-full border border-edge sm:size-11">
+        <Icon name="expand" class="size-5" aria-hidden="true" />
+    </span>
+</button>
+<dialog id={id} aria-labelledby={`${id}-title`} class="rounded-row m-auto bg-paper text-ink">
+    <div class="p-4">
+        <div class="mb-4 flex items-center justify-between gap-3">
+            <div>
+                <h3 id={`${id}-title`} class="font-semibold">
+                    {version.label} {content.screenshotLabel}
+                </h3>
+                <p class="text-meta text-muted lg:hidden">{content.panLabel}</p>
+            </div>
+            <button
+                type="button"
+                class="neu-press grid size-11 shrink-0 cursor-pointer place-items-center rounded-full"
+                aria-label={content.closeLabel}
+            >
+                <Icon name="close" class="size-5" aria-hidden="true" />
+            </button>
+        </div>
+        <div
+            class="viewer rounded-chip overflow-auto overscroll-contain"
+            tabindex="0"
+            role="region"
+            aria-labelledby={`${id}-title`}
+        >
+            <Image
+                src={version.screenshot.src}
+                alt={version.screenshot.alt}
+                format="webp"
+                quality={95}
+                loading="lazy"
+            />
+        </div>
+    </div>
+</dialog>
+
+<script>
+    import "../../scripts/screenshot-dialog";
+</script>
+
+<style>
+    dialog {
+        max-width: calc(100% - 2rem);
+        max-height: calc(100dvh - 2rem);
+    }
+
+    dialog::backdrop {
+        background: color-mix(in srgb, var(--shadow-dark) 88%, transparent);
+    }
+
+    .viewer {
+        max-height: calc(100dvh - 8rem);
+    }
+
+    .viewer :global(img) {
+        width: auto;
+        max-height: calc(100dvh - 8rem);
+        margin: auto;
+    }
+
+    .enlarge:active span {
+        box-shadow: var(--neu-inset-sm);
+        background-image: none;
+    }
+
+    @media (width < 64rem) {
+        .viewer :global(img) {
+            max-width: none;
+            max-height: max(32rem, 100dvh - 9rem);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .enlarge:active span {
+            transform: scale(0.98);
+            transition-duration: var(--motion-press);
+        }
+
+        dialog[open],
+        dialog[open]::backdrop {
+            transition: opacity var(--motion-fast) var(--motion-ease);
+        }
+
+        @starting-style {
+            dialog[open],
+            dialog[open]::backdrop {
+                opacity: 0;
+            }
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+        dialog::backdrop {
+            background: var(--shadow-dark);
+        }
+    }
+</style>

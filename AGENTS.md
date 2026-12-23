@@ -10,8 +10,8 @@ editing a file. Simplify unclear code. Record non-obvious decisions in short Eng
 
 ## Current state
 
-The home page uses native radios and CSS to switch versions without JavaScript. The 404 page is provisional.
-See [remaining work](TODO.md) for interaction, branding and browser tests.
+The home page switches versions with native radios and CSS. JavaScript adds an interruptible indicator
+and native screenshot dialogs. See [remaining work](TODO.md) for the 404 page, branding and browser tests.
 
 ## Architecture
 
@@ -23,6 +23,7 @@ See [remaining work](TODO.md) for interaction, branding and browser tests.
 - Keep Tailwind 4 and SkinHolderWeb's dark tokens in `src/styles/global.css`. Self-host Manrope with
   `fontProviders.local()`. Serve screenshots from `src/assets/` through `astro:assets`.
 - Import one client module per domain from `src/scripts/` in the relevant component's `<script>`. No `main.ts`.
+- Use `src/lib/motion/` for springs and live reduced motion. Keep press feedback and fades in CSS.
 
 ## Commands and Git
 
@@ -37,3 +38,4 @@ Never rewrite history or force-push. Make corrections in new commits.
 
 - [0001 · TypeScript compatibility with Astro Check](.agents/decisions/0001-typescript-for-astro-check.md)
 - [0002 · Resolve the domutils audit finding](.agents/decisions/0002-domutils-override.md)
+- [0003 · Preserve velocity when switching versions](.agents/decisions/0003-motion-engine.md)

@@ -15,7 +15,7 @@ is ambiguous about scope or behaviour, ask before building.
 - **Astro** (latest stable) with TypeScript in `strict` mode (`astro/tsconfigs/strict`).
 - **Tailwind CSS** via the `@tailwindcss/vite` plugin (no `tailwind.config.js`; theme lives in CSS).
 - **astro-icon** for local SVGs in `src/icons/`.
-- **animejs** for animations (client-side only — see the anime.js section below).
+- **SkinHolderWeb spring** in `src/lib/motion/` for interruptible motion.
 - **Content Collections + Zod** for any structured/repeated content (`src/content.config.ts`).
 - **@astrojs/node** standalone adapter and **@astrojs/sitemap** for the sitemap.
 
@@ -80,16 +80,12 @@ Conventions to mirror:
 - Prefer discriminated unions for component variants over several loose booleans:
   `{ kind: "link"; href: string } | { kind: "button"; onClickId: string }` instead of `isLink`/`isButton`.
 
-## Animations (anime.js)
+## Motion
 
-- anime.js is a DOM library: it runs **only** in client-side code — never import or call it in the
-  frontmatter, which runs at build/server time with no DOM available.
-- Keep motion in `src/scripts/animations.ts` and import it from the component that uses it.
-- Use the current ESM API: `import { animate, stagger } from "animejs";`. The legacy default-export
-  `anime({...})` call is obsolete — never generate that style.
-- Respect reduced motion on load and whenever the preference changes.
-- animejs ships its own TS types: do **not** install `@types/animejs` (it targets the legacy API)
-  or hand-type what the library already types.
+- Use `src/lib/motion/spring.ts` from client modules only. Retarget the same spring to preserve velocity.
+- Keep press feedback and fades in CSS. Respect reduced motion on load and during transitions
+  with media queries and `src/lib/motion/reduced-motion.ts`.
+- Release listeners and dispose springs when the page leaves without entering the back-forward cache.
 
 ## Content
 
