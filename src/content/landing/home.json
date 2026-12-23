@@ -59,7 +59,7 @@
             "id": "cli",
             "label": "CLI",
             "platform": "Linux x86_64 and Windows x64",
-            "description": "Choose from eight fixed times in the terminal. The service records prices automatically at the times you select.",
+            "description": "Choose from eight fixed times (Madrid time) in the terminal. The service records prices on your schedule.",
             "link": { "label": "View on GitHub", "href": "https://github.com/jagobainda/SkinHolderCLI" },
             "screenshot": {
                 "src": "../../assets/cli.png",

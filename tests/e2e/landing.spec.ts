@@ -29,7 +29,7 @@ const versions = [
         name: "CLI",
         platform: "Linux x86_64 and Windows x64",
         description:
-            "Choose from eight fixed times in the terminal. The service records prices automatically at the times you select.",
+            "Choose from eight fixed times (Madrid time) in the terminal. The service records prices on your schedule.",
         href: "https://github.com/jagobainda/SkinHolderCLI",
         ratio: 1144 / 584,
     },
