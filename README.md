@@ -19,7 +19,7 @@ With JavaScript, you can enlarge each screenshot and pan with touch or arrow key
 
 ## Development
 
-Use Node.js 24 with npm.
+Use Node.js 26 with npm.
 
 ```sh
 npm ci
